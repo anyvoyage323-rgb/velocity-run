@@ -1,0 +1,47 @@
+{
+  "name": "asphalt-velocity-ultra",
+  "productName": "Asphalt Velocity Ultra",
+  "version": "3.0.0",
+  "description": "Lag-Free 3D Arcade Racing Game — Windows .exe Desktop App + Phone Cross-Play Room ID Multiplayer",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "build-exe": "electron-builder --win"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.asphaltvelocity.ultra",
+    "productName": "Asphalt Velocity Ultra",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "files": [
+      "electron-main.js",
+      "server.js",
+      "public/**/*"
+    ]
+  }
+}
